@@ -69,56 +69,62 @@ button:disabled{opacity:.4}
 #spin:disabled{animation:none;background:#ffffff1a;color:#fff;box-shadow:none}
 @keyframes shine{to{background-position:-200% 0}}
 
-/* ===== masa de poker ===== */
+/* ===== masa de poker (vedere de sus, ca în GTA) ===== */
+#game{padding-bottom:calc(var(--dock) + 14px)}
 #gbar{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 #gbar .mid{flex:1;text-align:center;line-height:1.1}
 #gbar small{display:block;font-size:10px;letter-spacing:.14em;color:#ffffff88}
 #gbar b{font-size:18px;letter-spacing:.06em}
 #gexit{background:#e5484dcc;color:#fff;font-size:14px;padding:0 14px;font-weight:800}
-#arena{position:relative;width:100%;max-width:520px;margin:34px auto 22px;aspect-ratio:9/10.6}
-#felt{position:absolute;inset:13% 11%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#2aa56d,#126c43 55%,#0a452b 100%);border:9px solid #3b2616;box-shadow:inset 0 0 0 3px #0006,inset 0 0 60px #000c,0 0 0 3px #1a0f08,0 18px 40px #000c;z-index:1}
-#felt::before{content:"";position:absolute;inset:7%;border:2px dashed #ffffff1f;border-radius:50%}
+#arena{position:relative;width:100%;max-width:520px;margin:8px auto 22px;aspect-ratio:9/13;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#a32222,#7a1515 62%,#4d0b0b);box-shadow:inset 0 0 50px #000c,0 8px 24px #000a;border:1px solid #ffffff22}
+#felt{position:absolute;inset:11% 14%;border-radius:110px;background:radial-gradient(ellipse at 50% 45%,#2f7d54,#1b5a39 60%,#113d27);border:7px solid #1b1b1f;box-shadow:inset 0 0 0 3px #8e1e1e,inset 0 0 50px #000b,0 12px 30px #000d;z-index:1}
+#felt::before{content:"";position:absolute;inset:5%;border:1px solid #ffffff1c;border-radius:92px}
 #felt.flash{animation:fflash 1.2s ease-out}
-@keyframes fflash{0%{box-shadow:inset 0 0 0 3px #0006,inset 0 0 60px #000c,0 0 0 3px #1a0f08,0 0 0 #ffe27a}30%{box-shadow:inset 0 0 0 3px #0006,inset 0 0 30px #ffe27a99,0 0 0 3px #ffe27a,0 0 50px #ffd96b}100%{box-shadow:inset 0 0 0 3px #0006,inset 0 0 60px #000c,0 0 0 3px #1a0f08,0 18px 40px #000c}}
-#center{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:62%;z-index:2}
-#center .pot{font-size:10.5px;letter-spacing:.12em;color:#ffffffb0;margin-bottom:6px}
-#center .pot b{display:block;font-size:19px;color:var(--gold2);letter-spacing:0;margin-top:1px}
+@keyframes fflash{0%{filter:none}30%{filter:brightness(1.7) saturate(1.3)}100%{filter:none}}
+#center{position:absolute;left:50%;top:47.5%;transform:translate(-50%,-50%);width:56%;z-index:2;text-align:center}
 #center .board{display:flex;justify-content:center;gap:3px}
 #center .card{width:36px;height:50px;font-size:14px;margin:0}
-#center .msg{min-height:17px;color:var(--gold2);font-size:11.5px;margin-top:7px;font-weight:700;line-height:1.25}
-#bts,#hcs,#seats,#fxl{position:absolute;inset:0}
+#center .phase{position:absolute;bottom:100%;left:0;right:0;margin-bottom:6px;font-size:10px;letter-spacing:.14em;color:#ffffffa0;font-weight:700}
+#center .under{position:absolute;top:100%;left:0;right:0;margin-top:7px}
+#center .pot{font-size:11.5px;font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 1px 3px #000}
+#center .pot b{color:var(--gold2)}
+#center .msg{min-height:15px;color:var(--gold2);font-size:11.5px;margin:5px auto 0;font-weight:700;line-height:1.25;max-width:38%;text-shadow:0 1px 3px #000}
+#hcs,#seats,#fxl{position:absolute;inset:0}
 #fxl{pointer-events:none;z-index:9}
 .card{display:inline-flex;align-items:center;justify-content:center;width:30px;height:42px;background:#fff;color:#111;border-radius:6px;margin:1px;font-weight:800;font-size:13px;box-shadow:0 2px 6px #0007;flex:none}
-.card.r{color:#d11}.card.e{background:#ffffff1c;color:transparent;box-shadow:none;border:1px dashed #ffffff2a}
-.card.b{background:repeating-linear-gradient(45deg,#2a4d9b,#2a4d9b 4px,#3a62b8 4px,#3a62b8 8px);color:transparent;border:2px solid #fff}
+.card.r{color:#d11}.card.e{background:#ffffff14;color:transparent;box-shadow:none;border:1px dashed #ffffff2a}
+.card.b{background:radial-gradient(circle at 50% 50%,#e04545 0 28%,#b01e22 30%);color:transparent;border:2px solid #fff}
 .card.n{animation:cdeal .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cdeal{from{transform:translateY(-34px) scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-.hc{position:absolute;transform:translate(-50%,-50%);z-index:4;display:flex;pointer-events:none;transition:opacity .3s}
-.hc .card{width:27px;height:38px;font-size:11px;margin:0 -3px;animation:cdeal .4s both}
-.hc .card:first-child{transform:rotate(-6deg)}.hc .card:last-child{transform:rotate(6deg)}
-.hc.me .card{width:44px;height:62px;font-size:19px;margin:0 -2px;box-shadow:0 4px 12px #000a}
-.hc.f{opacity:.35}
-.bt{position:absolute;transform:translate(-50%,-50%);z-index:3;background:#000b;border:1px solid #ffffff33;border-radius:12px;padding:2px 8px 2px 6px;font-size:11.5px;font-weight:800;color:var(--gold2);white-space:nowrap}
-.bt:empty{display:none}
-.cd{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 26%,#e5484d 28%,#e5484d 58%,#fff 60%,#fff 66%,#e5484d 68%);margin-right:4px;vertical-align:-1px;box-shadow:0 1px 2px #0008}
-.seat{position:absolute;width:78px;transform:translate(-50%,-50%);text-align:center;z-index:5}
-.seat .chr{position:relative}
-.seat .chr svg{width:62px;height:54px;display:block;margin:0 auto;filter:drop-shadow(0 4px 4px #0009)}
-.seat.empty{opacity:.4}.seat.empty .chr svg{filter:none}
-.plate{margin:-10px auto 0;position:relative;display:inline-block;min-width:68px;max-width:84px;background:linear-gradient(#1c2432f0,#0d1119f0);border:1px solid #ffffff30;border-radius:11px;padding:3px 6px 4px;box-shadow:0 3px 8px #000a}
-.nm{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px;margin:0 auto}
-.ch{font-size:11px;color:var(--gold2);font-weight:800;white-space:nowrap}
-.ch em{font-style:normal;color:#fff;background:var(--red);border-radius:6px;padding:0 4px;margin-left:3px;font-size:9px}
-.seat.me .plate{border-color:var(--gold);box-shadow:0 0 0 1px #f5b30088,0 3px 10px #000a}
-.seat.turn .plate{border-color:var(--gold);animation:turn .9s ease-in-out infinite alternate}
-.seat.turn .chr svg{filter:drop-shadow(0 0 9px #f5b301)}
+/* bloc jucător în masă: nume + jetoane + cărți + pariu */
+.hc{position:absolute;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;width:76px;pointer-events:none;transition:opacity .3s}
+.hc .pl{background:#000a;border:1px solid transparent;border-radius:8px;padding:1px 6px 2px;text-align:center;max-width:88px}
+.hc .nm{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px;margin:0 auto;text-shadow:0 1px 2px #000}
+.hc .ch{font-size:10px;color:var(--gold2);font-weight:800;white-space:nowrap}
+.hc .ch em{font-style:normal;color:#fff;background:var(--red);border-radius:5px;padding:0 4px;margin-left:3px;font-size:8.5px}
+.hc .cs{display:flex}.hc .cs:empty{display:none}
+.hc .cs .card{width:25px;height:35px;font-size:10.5px;margin:0 1px;animation:cdeal .4s both}
+.hc.me .cs .card{width:44px;height:62px;font-size:19px;margin:0 2px;box-shadow:0 4px 12px #000a}
+.hc.me .pl{border-color:var(--gold)}
+.hc .bp{background:#000b;border:1px solid #ffffff33;border-radius:10px;padding:0 8px;font-size:11px;font-weight:800;color:var(--gold2);white-space:nowrap}.hc .bp:empty{display:none}
+.hc.f{opacity:.4;filter:grayscale(.6)}
+.hc.turn .pl{border-color:var(--gold);animation:turn .9s ease-in-out infinite alternate}
+.hc.win .pl{border-color:var(--gold2);box-shadow:0 0 18px var(--gold)}
 @keyframes turn{from{box-shadow:0 0 0 2px #f5b30055,0 0 8px #f5b30066}to{box-shadow:0 0 0 3px #f5b301bb,0 0 22px #f5b301}}
-.seat.f .chr,.seat.f .plate{opacity:.42;filter:grayscale(.7)}
-.seat.win .plate{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2),0 0 26px var(--gold)}
-.seat.win .chr svg{filter:drop-shadow(0 0 12px #ffd96b)}
-.crown{position:absolute;top:-16px;left:50%;margin-left:-11px;font-size:22px;font-style:normal;animation:bob .7s ease-in-out infinite alternate;z-index:2}
+.cd{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 26%,#e5484d 28%,#e5484d 58%,#fff 60%,#fff 66%,#e5484d 68%);margin-right:4px;vertical-align:-1px;box-shadow:0 1px 2px #0008}
+/* personajul văzut de sus, pe scaun */
+.seat{position:absolute;width:62px;height:62px;transform:translate(-50%,-50%);z-index:5}
+.seat .chr{position:relative;width:62px;height:62px}
+.fig{width:100%;height:100%;transition:transform .3s}
+.fig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px #000b)}
+.seat.empty{opacity:.4}.seat.empty svg{filter:none}
+.seat.me .chr::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #f5b30099}
+.seat.turn .chr::after{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 22px var(--gold);animation:turn .9s ease-in-out infinite alternate}
+.seat.f .fig{opacity:.4;filter:grayscale(.7)}
+.seat.win .fig svg{filter:drop-shadow(0 0 12px #ffd96b)}
+.crown{position:absolute;top:-18px;left:50%;margin-left:-11px;font-size:22px;font-style:normal;animation:bob .7s ease-in-out infinite alternate;z-index:2}
 @keyframes bob{to{transform:translateY(-5px) rotate(6deg)}}
-.dl{position:absolute;right:2px;top:26px;width:18px;height:18px;border-radius:50%;background:#fff;color:#111;font:800 10px/18px system-ui;font-style:normal;box-shadow:0 2px 5px #000a;z-index:2}
+.dl{position:absolute;right:-6px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#fff;color:#111;font:800 10px/18px system-ui;font-style:normal;text-align:center;box-shadow:0 2px 5px #000a;z-index:2}
 .seat.pop{animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .sayw{position:absolute;transform:translate(-50%,-100%);z-index:9}
@@ -178,16 +184,47 @@ button:disabled{opacity:.4}
 
 /* ===== alegere loc ===== */
 #seatpick .panel{max-width:400px}
-.sp-t{position:relative;width:100%;aspect-ratio:1/1.08;margin-bottom:14px}
-.sp-felt{position:absolute;inset:16% 15%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#2aa56d,#126c43 55%,#0a452b);border:7px solid #3b2616;box-shadow:inset 0 0 40px #000a}
+.sp-t{position:relative;width:100%;aspect-ratio:9/12;margin-bottom:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#a32222,#6a1010);border:1px solid #ffffff22}
+.sp-felt{position:absolute;inset:11% 14%;border-radius:80px;background:radial-gradient(ellipse at 50% 45%,#2f7d54,#1b5a39 60%,#113d27);border:6px solid #1b1b1f;box-shadow:inset 0 0 0 2px #8e1e1e,inset 0 0 30px #000a}
 .sp-s{position:absolute;transform:translate(-50%,-50%);width:74px;min-height:0;padding:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;border-radius:12px;z-index:2}
-.sp-s svg{width:54px;height:47px;display:block;filter:drop-shadow(0 3px 3px #0009)}
+.sp-s .fig{width:50px;height:50px}.sp-s svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px #0009)}
 .sp-s span{font-size:11px;font-weight:700;background:#000b;border-radius:8px;padding:1px 7px;margin-top:-6px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #ffffff30}
 .sp-s:not(.occ):not(.sel) svg{opacity:.6}
 .sp-s:not(.occ):not(.sel) span{color:#ffffffb0}
 .sp-s.sel{animation:pop2b .35s cubic-bezier(.2,1.5,.4,1)}.sp-s.sel span{background:var(--gold);color:#201400;border-color:var(--gold)}
 .sp-s.occ:disabled{opacity:.55}
 @keyframes pop2b{from{transform:translate(-50%,-50%) scale(.6)}}
+/* ===== ruletă ===== */
+#rl{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 15%,#1d4a33,#07110c 78%);display:flex;flex-direction:column;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+.rl-top{display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 10px 0;flex:none}
+.rl-top .fclose{position:static}
+.balpill{background:#000a;border:1px solid #ffffff22;border-radius:12px;padding:0 12px;line-height:42px;font-size:15px;font-weight:800;color:var(--gold2)}
+.rl-wheel{position:relative;width:min(56vw,236px);aspect-ratio:1;margin:4px auto 0;flex:none}
+.rl-wheel.shake{animation:wshake .4s}
+@keyframes wshake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#rlc{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 18px #000c)}
+#rlres{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;border:3px solid var(--gold2);box-shadow:0 0 24px #ffd96bcc,0 4px 12px #000a;pointer-events:none}
+#rlres.on{animation:rlpop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes rlpop{from{transform:translate(-50%,-50%) scale(0) rotate(-180deg)}to{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+#rlhist{display:flex;gap:5px;justify-content:center;min-height:24px;margin:6px 0 2px;flex:none}
+#rlhist i{width:22px;height:22px;border-radius:50%;font:800 10.5px/20px system-ui;font-style:normal;text-align:center;border:1.5px solid #ffffff66;color:#fff}
+#rlhist i:first-child{box-shadow:0 0 0 2px var(--gold)}
+#rlmsg{text-align:center;font-weight:800;min-height:20px;font-size:14px;color:var(--gold2);padding:0 10px;flex:none}
+#rlchips{display:flex;justify-content:center;gap:9px;padding:8px 10px 4px;flex:none}
+.rc{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:12px;font-weight:900;color:#fff;background:var(--c);border:3px dashed #fffb;box-shadow:0 3px 8px #000a,inset 0 0 0 3px var(--c);transition:transform .15s}
+.rc.sel{transform:translateY(-6px) scale(1.12);box-shadow:0 9px 14px #000c,0 0 0 3px var(--gold)}
+#rlboard{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px;display:grid;grid-template-columns:56px repeat(3,1fr) 56px;grid-template-rows:42px repeat(12,38px) 38px;gap:3px;align-content:start;-webkit-overflow-scrolling:touch}
+.bc{min-height:0;padding:0;border-radius:8px;position:relative;color:#fff;font-size:15px;font-weight:800;border:1px solid #ffffff38}
+.bc.r{background:#c1272d}.bc.b{background:#14171c}.bc.g{background:#0f8a4a}.bc.o{background:#ffffff16;font-size:12.5px}
+.bc.o.r{background:#c1272d}.bc.o.b{background:#14171c}
+.bc .bk{position:absolute;right:-3px;top:-5px;min-width:23px;height:23px;border-radius:12px;background:var(--gold);color:#201400;font:900 10.5px/23px system-ui;font-style:normal;text-align:center;padding:0 5px;box-shadow:0 2px 6px #000b;display:none;pointer-events:none;z-index:2}
+.bc.has .bk{display:block;animation:chipin .3s cubic-bezier(.2,1.7,.4,1)}
+@keyframes chipin{from{transform:scale(0) translateY(-20px)}}
+.bc.hit{box-shadow:0 0 0 3px var(--gold2),0 0 18px var(--gold);animation:hitp .45s ease-in-out 6 alternate;z-index:1}
+@keyframes hitp{from{filter:brightness(1)}to{filter:brightness(1.9)}}
+.rl-bar{display:grid;grid-template-columns:56px auto auto 1fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#050a07;border-top:1px solid #ffffff22;flex:none}
+.rl-bar button{min-height:52px;font-size:15px;padding:0 12px}#rlspin{font-size:16px}
+.rlfloat{position:fixed;z-index:210;font-size:34px;font-weight:900;color:var(--gold2);text-shadow:0 0 14px #000,0 0 22px #f5b301;pointer-events:none;transform:translate(-50%,-50%)}
 /* ===== flappy ===== */
 body.nos #menu{visibility:hidden}
 #flap{position:fixed;inset:0;z-index:90;background:#4ec0ca;display:flex;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:none}
@@ -216,6 +253,7 @@ body.nos #menu{visibility:hidden}
   <div id="s-home" class="tiles">
     <button class="tile" data-go="s-poker" style="--a:#1f8456aa;--b:linear-gradient(135deg,#2aa56d,#0e4a2f)"><div class="ic">♠</div><div><b>Poker online</b><span>Creează sau intră într-o masă cu prietenii</span></div><i>›</i></button>
     <button class="tile" id="go-flap" style="--a:#3b82f6aa;--b:linear-gradient(135deg,#58d0e0,#2b7fd0)"><div class="ic">🐦</div><div><b>Flappy Bird</b><span>+100 jetoane la fiecare nivel trecut</span></div><i>›</i></button>
+    <button class="tile" id="go-rl" style="--a:#c1272daa;--b:linear-gradient(135deg,#e5484d,#6b1010)"><div class="ic">🎰</div><div><b>Ruletă</b><span>Pariază jetoanele tale: roșu, negru sau număr</span></div><i>›</i></button>
     <button class="tile" data-go="s-wheel" style="--a:#f5b301aa;--b:linear-gradient(135deg,#ffd96b,#e0541f)"><div class="ic">🎡</div><div><b>Roata norocului</b><span id="wsub">Învârte gratis la fiecare 10 minute</span></div><i>›</i></button>
   </div>
 
@@ -249,7 +287,7 @@ body.nos #menu{visibility:hidden}
   </div>
   <div id="arena">
     <div id="felt"></div><div id="center"></div>
-    <div id="bts"></div><div id="hcs"></div><div id="seats"></div><div id="fxl"></div>
+    <div id="hcs"></div><div id="seats"></div><div id="fxl"></div>
   </div>
 </div>
 <div id="feed"></div>
@@ -298,6 +336,17 @@ body.nos #menu{visibility:hidden}
     <div id="fg-e" style="font-weight:800;color:var(--gold2)"></div>
     <div class="row"><button id="fretry" data-ns="1" style="min-height:54px">Din nou</button><button id="fmenu" class="sec" style="min-height:54px">Meniu</button></div>
   </div>
+</div>
+
+<!-- ======== RULETA ======== -->
+<div id="rl" hidden>
+  <div class="rl-top"><button class="fclose" id="rlclose">✕ Meniu</button><div class="balpill">🪙 <span id="rlbal">—</span></div></div>
+  <div class="rl-wheel" id="rlw"><canvas id="rlc" width="500" height="500"></canvas><div id="rlres"></div></div>
+  <div id="rlhist"></div>
+  <div id="rlmsg">Alege o miză și pariază</div>
+  <div id="rlchips"></div>
+  <div id="rlboard"></div>
+  <div class="rl-bar"><button class="sec" id="rlundo" aria-label="Anulează">↶</button><button class="sec" id="rlclear">Șterge</button><button class="sec" id="rlrep">Repetă</button><button id="rlspin" data-ns="1" disabled>ÎNVÂRTE</button></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -465,6 +514,7 @@ function ensureName() {
 function paintBal() {
   const v = !me ? '—' : balance == null ? fmt(START) : fmt(balance);
   $('#balv').textContent = v; $('#fbalv').textContent = v;
+  try { rlPaintBal(); } catch (e) { /* ruleta încă neinițializată */ }
   $('#bk').textContent = !me ? 'Scrie-ți numele ca să-ți salvăm jetoanele.' : balance == null ? 'Cont nou „' + name + '” – începi cu ' + START + ' jetoane.' : 'Jetoanele tale sunt salvate pe numele „' + name + '”.';
 }
 function bindBank() {
@@ -837,8 +887,8 @@ function pickSeatUI(taken) {
     let sel = null; const box = $('#sp-t');
     const draw = () => {
       box.innerHTML = '<div class="sp-felt"></div>' + Array.from({ length: SEATS }, (_, s) => {
-        const [x, y] = seatXY(s, 0), t = taken[s];
-        return `<button class="sp-s ${t ? 'occ' : ''} ${sel === s ? 'sel' : ''}" data-ns="1" data-s="${s}" style="left:${x}%;top:${y}%" ${t ? 'disabled' : ''}>${t ? personSVG(t.id) : sel === s ? personSVG(me) : chairSVG()}<span>${t ? esc(t.name) : sel === s ? esc(name) : 'Liber'}</span></button>`;
+        const [x, y] = SP[s], t = taken[s];
+        return `<button class="sp-s ${t ? 'occ' : ''} ${sel === s ? 'sel' : ''}" data-ns="1" data-s="${s}" style="left:${x}%;top:${y}%" ${t ? 'disabled' : ''}>${figHTML(t ? t.id : sel === s ? me : '', rotOf(s))}<span>${t ? esc(t.name) : sel === s ? esc(name) : 'Liber'}</span></button>`;
       }).join('');
       $('#sp-ok').disabled = sel == null;
     };
@@ -849,35 +899,39 @@ function pickSeatUI(taken) {
     draw(); $('#seatpick').hidden = false;
   });
 }
-// ---------- masa: scaune, oameni, efecte ----------
+// ---------- masa: vedere de sus, scaune, oameni, efecte ----------
 const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const SKIN = ['#f3cfa8', '#e2b084', '#c68642', '#8d5524', '#f7dcc0'], HAIR = ['#2b1b12', '#5a3825', '#d4a62a', '#111', '#a33a1c', '#9a9a9a'];
+// scaun văzut de sus (spătarul e sus, personajul privește în jos)
 function chairSVG(inner) {
-  return `<svg viewBox="0 0 64 56"><rect x="13" y="3" width="38" height="41" rx="12" fill="#5b3722" stroke="#2a170c" stroke-width="2"/><rect x="18" y="8" width="28" height="30" rx="9" fill="#74492b" opacity=".75"/>${inner || '<ellipse cx="32" cy="46" rx="20" ry="7" fill="#3f2616" stroke="#2a170c" stroke-width="2"/>'}</svg>`;
+  return `<svg viewBox="0 0 64 64"><rect x="10" y="9" width="44" height="13" rx="6" fill="#4a2a18" stroke="#1d0f07" stroke-width="2"/><rect x="13" y="17" width="38" height="40" rx="15" fill="#6b4126" stroke="#1d0f07" stroke-width="2"/>${inner || '<rect x="19" y="24" width="26" height="26" rx="10" fill="#7a4c2d"/>'}</svg>`;
 }
 function personSVG(id) {
-  const h = hash(id), skin = SKIN[h % 5], hair = HAIR[(h >> 3) % 6], st = (h >> 6) % 4, shirt = `hsl(${h % 360},55%,46%)`, gl = h % 5 == 0;
-  let hr = '';
-  if (st == 0) hr = `<path d="M21 22c0-9 5-13 11-13s11 4 11 13c-3-5-8-6-11-6s-8 1-11 6z" fill="${hair}"/>`;
-  else if (st == 1) hr = `<path d="M21 22c0-9 5-13 11-13s11 4 11 13c-3-5-8-6-11-6s-8 1-11 6z" fill="${hair}"/><rect x="19" y="19" width="5" height="17" rx="2.5" fill="${hair}"/><rect x="40" y="19" width="5" height="17" rx="2.5" fill="${hair}"/>`;
-  else if (st == 2) hr = `<path d="M20 21c1-9 6-12 12-12s11 3 12 12z" fill="${shirt}"/><rect x="17" y="19" width="30" height="4" rx="2" fill="${shirt}"/>`;
-  else hr = `<path d="M21 20l3-10 4 6 4-9 4 9 4-6 3 10c-4-3-8-4-11-4s-7 1-11 4z" fill="${hair}"/>`;
-  const eyes = gl ? `<g fill="none" stroke="#111" stroke-width="1.4"><circle cx="27.5" cy="23" r="3.4"/><circle cx="36.5" cy="23" r="3.4"/><path d="M31 23h2"/></g><circle cx="27.5" cy="23" r="1.1" fill="#222"/><circle cx="36.5" cy="23" r="1.1" fill="#222"/>` : `<circle cx="28" cy="23" r="1.5" fill="#222"/><circle cx="36" cy="23" r="1.5" fill="#222"/>`;
-  return chairSVG(`<path d="M7 56c0-13 9-19 25-19s25 6 25 19z" fill="${shirt}" stroke="#0007" stroke-width="1.5"/><path d="M27 37h10l-5 7z" fill="#fff" opacity=".85"/><rect x="28" y="29" width="8" height="10" rx="3" fill="${skin}"/><circle cx="32" cy="23" r="11" fill="${skin}"/>${hr}${eyes}<path d="M28 28.5q4 3 8 0" stroke="#7a2e22" fill="none" stroke-width="1.5" stroke-linecap="round"/>`);
+  const h = hash(id), skin = SKIN[h % 5], hair = HAIR[(h >> 3) % 6], st = (h >> 6) % 3, shirt = `hsl(${h % 360},58%,45%)`, dark = `hsl(${h % 360},58%,30%)`;
+  const head = st == 2
+    ? `<circle cx="32" cy="33" r="10.5" fill="${shirt}" stroke="#0008" stroke-width="1.2"/><path d="M24 40q8 6 16 0l-1 3q-7 4-14 0z" fill="${dark}"/><circle cx="32" cy="33" r="3" fill="${dark}"/>`
+    : `<circle cx="32" cy="33" r="10.5" fill="${hair}" stroke="#0008" stroke-width="1.2"/><ellipse cx="32" cy="39" rx="${st ? 6.5 : 7.5}" ry="${st ? 4 : 5}" fill="${skin}"/><ellipse cx="29" cy="38.5" rx="1" ry="1.2" fill="#222"/><ellipse cx="35" cy="38.5" rx="1" ry="1.2" fill="#222"/>`;
+  return chairSVG(`<ellipse cx="13" cy="45" rx="5.5" ry="11" fill="${shirt}" stroke="#0007" stroke-width="1.2"/><ellipse cx="51" cy="45" rx="5.5" ry="11" fill="${shirt}" stroke="#0007" stroke-width="1.2"/><circle cx="15" cy="57" r="3.6" fill="${skin}"/><circle cx="49" cy="57" r="3.6" fill="${skin}"/><ellipse cx="32" cy="33" rx="22" ry="12" fill="${shirt}" stroke="#0007" stroke-width="1.5"/>${head}`);
 }
-let seatEls = [], hcEls = [], btEls = [], lastM = -1, prevV = null, known = null, myTurnPrev = false;
-const seatXY = (s, m) => { const k = (s - m + SEATS) % SEATS, a = (90 + k * 360 / SEATS) * Math.PI / 180; return [50 + 41 * Math.cos(a), 50 + 43 * Math.sin(a)]; };
-const lerp = (x, y, t) => [x + (50 - x) * t, y + (50 - y) * t];
+// 9 scaune în jurul mesei dreptunghiulare (k=0 e locul tău, jos); IN = unde stă blocul cu nume/cărți, în masă
+const SP = [[50, 93], [22, 93], [9, 62], [9, 31], [30, 7], [70, 7], [91, 31], [91, 62], [78, 93]];
+const IN = [[50, 76], [24, 80], [26, 63], [26, 34], [37, 19], [63, 19], [74, 34], [74, 63], [76, 80]];
+const CEN = [50, 47.5];
+const kOf = (s, m) => (s - m + SEATS) % SEATS;
+const seatXY = (s, m) => SP[kOf(s, m)];
+const rotOf = k => { const dx = (CEN[0] - SP[k][0]) * 9, dy = (CEN[1] - SP[k][1]) * 13, l = Math.hypot(dx, dy); return Math.atan2(-dx / l, dy / l) * 180 / Math.PI; };
+const figHTML = (id, rot) => `<div class="fig" style="transform:rotate(${rot.toFixed(1)}deg)">${id ? personSVG(id) : chairSVG()}</div>`;
+let seatEls = [], hcEls = [], lastM = -1, prevV = null, known = null, myTurnPrev = false;
 function buildTable() {
   const mkc = (par, cls, arr) => { for (let s = 0; s < SEATS; s++) { const d = document.createElement('div'); d.className = cls; par.appendChild(d); arr.push(d); } };
-  ['#seats', '#hcs', '#bts'].forEach(q => $(q).innerHTML = ''); seatEls = []; hcEls = []; btEls = [];
-  mkc($('#seats'), 'seat', seatEls); mkc($('#hcs'), 'hc', hcEls); mkc($('#bts'), 'bt', btEls); lastM = -1;
+  ['#seats', '#hcs'].forEach(q => $(q).innerHTML = ''); seatEls = []; hcEls = [];
+  mkc($('#seats'), 'seat', seatEls); mkc($('#hcs'), 'hc', hcEls); lastM = -1;
 }
 function layout(m) {
   if (m === lastM) return; lastM = m;
   for (let s = 0; s < SEATS; s++) {
-    const [x, y] = seatXY(s, m), [hx, hy] = lerp(x, y, .34), [bx, by] = lerp(x, y, .53);
-    seatEls[s].style.cssText = `left:${x}%;top:${y}%`; hcEls[s].style.cssText = `left:${hx}%;top:${hy}%`; btEls[s].style.cssText = `left:${bx}%;top:${by}%`;
+    const k = kOf(s, m), [x, y] = SP[k], [hx, hy] = IN[k];
+    seatEls[s].style.cssText = `left:${x}%;top:${y}%`; seatEls[s]._rot = rotOf(k); hcEls[s].style.cssText = `left:${hx}%;top:${hy}%`;
   }
 }
 const setH = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
@@ -893,24 +947,24 @@ function render() {
   const prevLen = prevV ? (prevV.board || []).length : b.length;
   let msg = esc(v.win || '');
   if (v.phase == 'lobby') msg = mi < 0 ? 'Te conectăm la masă…' : ps.filter(p => !p.left).length < 2 ? 'Trimite codul camerei prietenilor' : isHost || demo ? 'Apasă „Începe jocul”' : 'Gazda va începe jocul';
-  setH($('#center'), `<div class="pot">${PH[v.phase] || ''}<b><i class="cd"></i>Pot ${fmt(pot)}</b></div><div class="board">${[0, 1, 2, 3, 4].map(i => b[i] != null ? cardH(b[i], i >= prevLen ? 'n' : '') : '<span class="card e"></span>').join('')}</div><div class="msg">${msg}</div>`);
+  setH($('#center'), `<div class="phase">${PH[v.phase] || ''}</div><div class="board">${[0, 1, 2, 3, 4].map(i => b[i] != null ? cardH(b[i], i >= prevLen ? 'n' : '') : '<span class="card e"></span>').join('')}</div><div class="under"><div class="pot">POT: <b>${fmt(pot)}</b> CHIPS</div><div class="msg">${msg}</div></div>`);
   const bySeat = Array(SEATS).fill(null);
   ps.forEach((p, i) => { if (!p.left) { p._i = i; const s = p.seat == null ? i : p.seat; if (!bySeat[s]) bySeat[s] = p; } });
   const winIds = v.phase == 'showdown' ? (v.winIds || []) : [];
   for (let s = 0; s < SEATS; s++) {
-    const p = bySeat[s], el = seatEls[s], hc = hcEls[s], bt = btEls[s], id = p ? p.id : '';
+    const p = bySeat[s], el = seatEls[s], hc = hcEls[s], id = p ? p.id : '';
     if (el.dataset.id !== id) { el.dataset.id = id; if (p && known) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); el.onanimationend = () => el.classList.remove('pop'); } }
     el.classList.toggle('empty', !p);
-    if (!p) { setH(el, `<div class="chr">${chairSVG()}</div>`); ['me', 'turn', 'f', 'win'].forEach(c => el.classList.remove(c)); setH(hc, ''); setH(bt, ''); continue; }
+    if (!p) { setH(el, `<div class="chr">${figHTML('', el._rot || 0)}</div>`); ['me', 'turn', 'f', 'win'].forEach(c => { el.classList.remove(c); hc.classList.remove(c); }); setH(hc, ''); continue; }
     const fold = v.phase != 'lobby' && p.folded, isTurn = playing && p._i == v.turn && !p.folded, win = winIds.includes(p.id);
     el.classList.toggle('me', p.id == me); el.classList.toggle('turn', isTurn); el.classList.toggle('f', fold); el.classList.toggle('win', win);
-    setH(el, `<div class="chr">${personSVG(p.id)}${win ? '<i class="crown">👑</i>' : ''}${p._i == v.dealer && v.phase != 'lobby' ? '<i class="dl">D</i>' : ''}</div><div class="plate"><div class="nm">${esc(p.name)}</div><div class="ch"><i class="cd"></i>${fmt(p.chips)}${p.allin ? '<em>ALL-IN</em>' : ''}</div></div>`);
+    setH(el, `<div class="chr">${figHTML(p.id, el._rot || 0)}${win ? '<i class="crown">👑</i>' : ''}${p._i == v.dealer && v.phase != 'lobby' ? '<i class="dl">D</i>' : ''}</div>`);
     let cards = '';
     if (rv[p.id]) cards = rv[p.id].map(c => cardH(c)).join('');
     else if (p.id == me && hand.length && v.phase != 'lobby') cards = hand.map(c => cardH(c)).join('');
     else if (v.phase != 'lobby' && !p.folded) cards = '<span class="card b"></span><span class="card b"></span>';
-    setH(hc, cards); hc.classList.toggle('me', p.id == me); hc.classList.toggle('f', fold);
-    setH(bt, p.bet ? `<i class="cd"></i>${fmt(p.bet)}` : '');
+    setH(hc, `<div class="pl"><div class="nm">${esc(p.name)}</div><div class="ch">${fmt(p.chips)} chips${p.allin ? '<em>ALL-IN</em>' : ''}</div></div><div class="cs">${cards}</div><div class="bp">${p.bet ? '<i class="cd"></i>' + fmt(p.bet) : ''}</div>`);
+    hc.classList.toggle('me', p.id == me); hc.classList.toggle('f', fold); hc.classList.toggle('turn', isTurn); hc.classList.toggle('win', win);
   }
   // controale
   const myTurn = playing && mi >= 0 && v.turn == mi && !mp.folded && !mp.allin;
@@ -995,6 +1049,9 @@ function track(v, myTurn) {
   if (myTurn && !myTurnPrev) { S.turn(); buzz(40); }
   myTurnPrev = myTurn;
 }
+
+// înălțimea barei de jos (butoane) -> chat-ul și pagina se ridică deasupra ei
+if (window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--dock', $('#dock').offsetHeight + 'px')).observe($('#dock'));
 
 // ---------- FLAPPY BIRD ----------
 const FW = 360, FGR = 84, PW = 58;
@@ -1125,5 +1182,168 @@ addEventListener('keydown', e => {
   else if (e.code == 'Escape') flappyClose();
 });
 addEventListener('resize', () => { if (fopen) fResize(); });
+
+// ---------- RULETĂ (europeană, 37 de buzunare) ----------
+const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+const RSEG = 2 * Math.PI / 37, TAU = 2 * Math.PI;
+const colOf = n => n == 0 ? 'g' : REDS.has(n) ? 'r' : 'b', COLC = { g: '#0f8a4a', r: '#c1272d', b: '#14171c' }, COLN = { g: 'VERDE', r: 'ROȘU', b: 'NEGRU' };
+const CHIPS = [[10, '#2b7fd0'], [50, '#30a46c'], [100, '#8b5cf6'], [500, '#e5484d'], [1000, '#d98a00']];
+let rlx, rlOpen = false, rlRaf = 0, rlBusy = false, rlWA = 0, rlBall = null, rlAnim = null, rlBets = {}, rlStack = [], rlLastBets = null, rlChip = 50, rlHist = [], rlLast = null, rlLayers = null, rlBuilt = false, rlShown = null;
+const BETS = {
+  low: n => n >= 1 && n <= 18, high: n => n >= 19, even: n => n > 0 && n % 2 == 0, odd: n => n % 2 == 1, red: n => REDS.has(n), black: n => n > 0 && !REDS.has(n),
+  d1: n => n >= 1 && n <= 12, d2: n => n >= 13 && n <= 24, d3: n => n >= 25, c1: n => n > 0 && n % 3 == 1, c2: n => n > 0 && n % 3 == 2, c3: n => n > 0 && n % 3 == 0
+};
+const betMult = k => k[0] == 'n' ? 36 : /^(d|c)\d/.test(k) ? 3 : 2;
+const betHit = (k, n) => k[0] == 'n' && /^n\d+$/.test(k) ? +k.slice(1) == n : BETS[k](n);
+const rlTotal = () => Object.values(rlBets).reduce((s, x) => s + x, 0);
+const avail = () => (balance == null ? START : Math.max(0, balance));
+const kfmt = n => n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + 'k' : String(n);
+const rnd = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.random() * n | 0; } };
+
+// sunete ruletă
+const RS = {
+  start: () => { noise(.9, { f: 250, f2: 3200, q: .7, v: .1 }); tone(180, .6, 'sawtooth', .04, 0, 520); S.click(); },
+  tick: u => { tone(1300 + Math.random() * 500, .03, 'square', .02 + .05 * (1 - u)); noise(.025, { f: 5000, q: 3, v: .05 + .06 * (1 - u) }); },
+  settle: () => { tone(220, .12, 'sine', .25); noise(.08, { type: 'lowpass', f: 900, v: .22 }); tone(1800, .05, 'triangle', .08, .05); },
+  lose: () => { tone(330, .25, 'triangle', .12); tone(247, .35, 'triangle', .12, .2); tone(196, .5, 'triangle', .12, .45); }
+};
+
+function rlBuildLayers() {
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = 500; return c; };
+  const st = mk(), sx = st.getContext('2d'), rt = mk(), rx = rt.getContext('2d'), C = 250; let g;
+  g = sx.createRadialGradient(C, C, 190, C, C, 250); g.addColorStop(0, '#7a4620'); g.addColorStop(.55, '#4a260f'); g.addColorStop(1, '#1b0d04');
+  sx.fillStyle = g; sx.beginPath(); sx.arc(C, C, 249, 0, 7); sx.fill();
+  sx.strokeStyle = '#e8c35a'; sx.lineWidth = 4; sx.beginPath(); sx.arc(C, C, 236, 0, 7); sx.stroke();
+  sx.strokeStyle = '#ffffff22'; sx.lineWidth = 2; sx.beginPath(); sx.arc(C, C, 243, 0, 7); sx.stroke();
+  g = sx.createRadialGradient(C, C, 190, C, C, 232); g.addColorStop(0, '#1b1b1b'); g.addColorStop(.5, '#3a3a3a'); g.addColorStop(1, '#0a0a0a');
+  sx.fillStyle = g; sx.beginPath(); sx.arc(C, C, 230, 0, 7); sx.fill();
+  sx.strokeStyle = '#ffffff1a'; sx.lineWidth = 2; sx.beginPath(); sx.arc(C, C, 214, 0, 7); sx.stroke();
+  // partea care se rotește: buzunare + con + butuc
+  for (let i = 0; i < 37; i++) {
+    const n = ORDER[i], a0 = -Math.PI / 2 + i * RSEG, a1 = a0 + RSEG;
+    rx.beginPath(); rx.arc(C, C, 196, a0, a1); rx.arc(C, C, 138, a1, a0, true); rx.closePath(); rx.fillStyle = COLC[colOf(n)]; rx.fill(); rx.strokeStyle = '#d9b24a'; rx.lineWidth = 1.6; rx.stroke();
+    rx.save(); rx.translate(C, C); rx.rotate((i + .5) * RSEG); rx.fillStyle = '#fff'; rx.font = '800 17px system-ui'; rx.textAlign = 'center'; rx.textBaseline = 'middle'; rx.fillText(n, 0, -170); rx.restore();
+  }
+  g = rx.createRadialGradient(C, C, 20, C, C, 140); g.addColorStop(0, '#6a4222'); g.addColorStop(.6, '#33200f'); g.addColorStop(1, '#190d05');
+  rx.fillStyle = g; rx.beginPath(); rx.arc(C, C, 137, 0, 7); rx.fill(); rx.strokeStyle = '#d9b24a'; rx.lineWidth = 3; rx.beginPath(); rx.arc(C, C, 137, 0, 7); rx.stroke();
+  rx.strokeStyle = '#e8c35a55'; rx.lineWidth = 2; rx.beginPath(); rx.arc(C, C, 100, 0, 7); rx.stroke();
+  for (let k = 0; k < 4; k++) {
+    rx.save(); rx.translate(C, C); rx.rotate(k * Math.PI / 2); const sg = rx.createLinearGradient(-6, 0, 6, 0); sg.addColorStop(0, '#9a7418'); sg.addColorStop(.5, '#ffe38a'); sg.addColorStop(1, '#9a7418');
+    rx.fillStyle = sg; rx.fillRect(-5, -132, 10, 100); rx.beginPath(); rx.arc(0, -132, 9, 0, 7); rx.fill(); rx.restore();
+  }
+  g = rx.createRadialGradient(C - 8, C - 8, 4, C, C, 40); g.addColorStop(0, '#fff2b0'); g.addColorStop(.6, '#d9a21b'); g.addColorStop(1, '#6e4b0a');
+  rx.fillStyle = g; rx.beginPath(); rx.arc(C, C, 38, 0, 7); rx.fill(); rx.strokeStyle = '#5a3d06'; rx.lineWidth = 3; rx.stroke();
+  rx.fillStyle = '#ffe9a0'; rx.beginPath(); rx.arc(C, C, 12, 0, 7); rx.fill();
+  rlLayers = { st, rt };
+}
+function rlDraw() {
+  const c = rlx; c.clearRect(0, 0, 500, 500); c.drawImage(rlLayers.st, 0, 0);
+  c.save(); c.translate(250, 250); c.rotate(rlWA); c.translate(-250, -250); c.drawImage(rlLayers.rt, 0, 0); c.restore();
+  if (rlBall) {
+    const th = rlBall.abs != null ? rlBall.abs : rlWA + rlBall.rel, r = rlBall.r, x = 250 + r * Math.sin(th), y = 250 - r * Math.cos(th);
+    c.save(); c.fillStyle = '#0006'; c.beginPath(); c.ellipse(x + 3, y + 5, 9, 7, 0, 0, 7); c.fill();
+    const g = c.createRadialGradient(x - 3, y - 3, 1, x, y, 10); g.addColorStop(0, '#fff'); g.addColorStop(.6, '#e8e8e8'); g.addColorStop(1, '#9a9a9a');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, 9.5, 0, 7); c.fill(); c.restore();
+  }
+}
+function rlLoop(t) {
+  if (!rlOpen) return;
+  if (rlAnim) {
+    const a = rlAnim, u = Math.min(1, (t - a.t0) / a.T), e = 1 - (1 - u) * (1 - u);
+    rlWA = a.wa0 + a.A * e;
+    const th = a.wa0 + a.A + (a.i + .5) * RSEG + a.K * Math.pow(1 - u, 3); let r = 213;
+    if (u > .58) { const s = (u - .58) / .42, sm = s * s * (3 - 2 * s); r = 213 - 45 * sm + Math.abs(Math.sin(s * Math.PI * 3.5)) * 13 * Math.pow(1 - s, 2); }
+    rlBall = { abs: th, r };
+    if (u > .5) { const rel = (((th - rlWA) % TAU) + TAU) % TAU, idx = Math.floor(rel / RSEG); if (a.idx != null && idx != a.idx) RS.tick(u); a.idx = idx; }
+    if (u >= 1) { rlBall = { rel: (a.i + .5) * RSEG, r: 168 }; rlAnim = null; rlFinish(a); }
+  } else rlWA += .004;
+  rlDraw(); rlRaf = requestAnimationFrame(rlLoop);
+}
+function rlPaintBal() { if (rlBusy) return; const el = $('#rlbal'); if (!el) return; const v = !me ? '—' : fmt(avail()); el.textContent = v; rlShown = avail(); }
+function rlCount(to) {
+  const el = $('#rlbal'), from = rlShown == null ? to : rlShown, t0 = performance.now();
+  const f = t => { const u = Math.min(1, (t - t0) / 900); el.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - u, 3)))); if (u < 1 && rlOpen) requestAnimationFrame(f); else { el.textContent = fmt(to); rlShown = to; } };
+  requestAnimationFrame(f);
+}
+function rlPaintBets() {
+  $$('#rlboard .bc').forEach(b => { const a = rlBets[b.dataset.k]; b.classList.toggle('has', !!a); b.querySelector('.bk').textContent = a ? kfmt(a) : ''; });
+  const tot = rlTotal(); $('#rlspin').disabled = rlBusy || tot <= 0; $('#rlspin').textContent = tot > 0 ? 'ÎNVÂRTE · ' + fmt(tot) : 'ÎNVÂRTE';
+  ['#rlundo', '#rlclear'].forEach(q => $(q).disabled = rlBusy || !tot); $('#rlrep').disabled = rlBusy || !rlLastBets;
+}
+function rlClearMarks() { $$('#rlboard .bc.hit').forEach(b => b.classList.remove('hit')); $('#rlres').classList.remove('on'); }
+function rlBuildUI() {
+  rlBuilt = true;
+  $('#rlchips').innerHTML = CHIPS.map(([v, c]) => `<button class="rc ${v == rlChip ? 'sel' : ''}" data-ns="1" data-v="${v}" style="--c:${c}">${kfmt(v)}</button>`).join('');
+  $('#rlchips').onclick = e => { const b = e.target.closest('.rc'); if (!b) return; rlChip = +b.dataset.v; S.chips(1); $$('#rlchips .rc').forEach(x => x.classList.toggle('sel', x == b)); };
+  let h = `<button class="bc g" data-ns="1" data-k="n0" style="grid-column:2/5;grid-row:1">0<i class="bk"></i></button>`;
+  for (let n = 1; n <= 36; n++) h += `<button class="bc ${colOf(n)}" data-ns="1" data-k="n${n}" style="grid-column:${2 + (n - 1) % 3};grid-row:${2 + Math.floor((n - 1) / 3)}">${n}<i class="bk"></i></button>`;
+  [['d1', '1-12'], ['d2', '13-24'], ['d3', '25-36']].forEach(([k, l], i) => h += `<button class="bc o" data-ns="1" data-k="${k}" style="grid-column:1;grid-row:${2 + i * 4}/span 4">${l}<br><small>2:1</small><i class="bk"></i></button>`);
+  [['low', '1-18', ''], ['even', 'PAR', ''], ['red', 'ROȘU', 'r'], ['black', 'NEGRU', 'b'], ['odd', 'IMPAR', ''], ['high', '19-36', '']].forEach(([k, l, c], i) => h += `<button class="bc o ${c}" data-ns="1" data-k="${k}" style="grid-column:5;grid-row:${2 + i * 2}/span 2">${l}<i class="bk"></i></button>`);
+  ['c1', 'c2', 'c3'].forEach((k, i) => h += `<button class="bc o" data-ns="1" data-k="${k}" style="grid-column:${2 + i};grid-row:14">2:1<i class="bk"></i></button>`);
+  $('#rlboard').innerHTML = h;
+  $('#rlboard').onclick = e => { const b = e.target.closest('.bc'); if (b) rlAdd(b.dataset.k); };
+  rlHistPaint();
+}
+function rlAdd(k) {
+  if (rlBusy) return;
+  if (rlChip > avail() - rlTotal()) { toast(avail() <= 0 ? 'Nu ai jetoane – învârte Roata norocului sau joacă Flappy' : 'Nu ai destule jetoane pentru această miză'); return; }
+  rlClearMarks(); rlBets[k] = (rlBets[k] || 0) + rlChip; rlStack.push([k, rlChip]); S.chips(1); buzz(8); rlPaintBets();
+  $('#rlmsg').textContent = 'Pariu total: ' + fmt(rlTotal());
+}
+$('#rlundo').onclick = () => { if (rlBusy || !rlStack.length) return; const [k, v] = rlStack.pop(); rlBets[k] -= v; if (rlBets[k] <= 0) delete rlBets[k]; S.tick(); rlPaintBets(); $('#rlmsg').textContent = rlTotal() ? 'Pariu total: ' + fmt(rlTotal()) : 'Alege o miză și pariază'; };
+$('#rlclear').onclick = () => { if (rlBusy) return; rlBets = {}; rlStack = []; rlClearMarks(); S.fold(); rlPaintBets(); $('#rlmsg').textContent = 'Alege o miză și pariază'; };
+$('#rlrep').onclick = () => {
+  if (rlBusy || !rlLastBets) return; const tot = Object.values(rlLastBets).reduce((s, x) => s + x, 0);
+  if (tot > avail()) return toast('Nu ai destule jetoane pentru pariul anterior');
+  rlClearMarks(); rlBets = Object.assign({}, rlLastBets); rlStack = Object.entries(rlBets).map(([k, v]) => [k, v]); S.chips(4); rlPaintBets(); $('#rlmsg').textContent = 'Pariu total: ' + fmt(rlTotal());
+};
+function rlHistPaint() { $('#rlhist').innerHTML = rlHist.slice(0, 12).map(n => `<i style="background:${COLC[colOf(n)]}">${n}</i>`).join(''); }
+
+$('#rlspin').onclick = () => {
+  if (rlBusy) return; const total = rlTotal(); if (total <= 0) return;
+  if (bad) return showErr(bad); if (!ensureName()) return;
+  const n = rnd(37), win = Object.entries(rlBets).reduce((s, [k, a]) => s + (betHit(k, n) ? a * betMult(k) : 0), 0), bets = Object.assign({}, rlBets);
+  rlBusy = true; rlPaintBets(); rlClearMarks();
+  // mizele se scad și câștigul se adaugă într-o singură tranzacție (nu se pierde nimic dacă închizi pagina în timpul rotirii)
+  db.ref('bank/' + me).transaction(c => {
+    c = c || {}; const cur = c.chips == null ? START : Math.max(0, c.chips); if (cur < total) return;
+    c.name = c.name || name; c.chips = cur - total + win; return c;
+  }).then(r => {
+    if (!r.committed) { rlBusy = false; rlPaintBets(); rlPaintBal(); return toast('Nu ai destule jetoane'); }
+    rlLastBets = bets; rlBets = {}; rlStack = []; rlPaintBets();
+    $('#rlmsg').textContent = 'Nu se mai pariază…'; RS.start(); buzz(30);
+    rlAnim = { t0: performance.now(), T: 7200, n, win, total, bets, i: ORDER.indexOf(n), wa0: rlWA, A: TAU * (1.6 + Math.random() * .8), K: TAU * (6 + Math.random() * 1.5), idx: null };
+  }).catch(e => { rlBusy = false; rlPaintBets(); showErr('Firebase: ' + e.message); });
+};
+function rlFinish(a) {
+  const n = a.n, cl = colOf(n), net = a.win - a.total; rlLast = { n, win: a.win, total: a.total, net };
+  RS.settle(); const rs = $('#rlres'); rs.textContent = n; rs.style.background = COLC[cl]; rs.classList.remove('on'); void rs.offsetWidth; rs.classList.add('on');
+  rlHist.unshift(n); rlHistPaint();
+  const hits = Object.keys(a.bets).filter(k => betHit(k, n)); const cell = $(`#rlboard [data-k="n${n}"]`);
+  [cell, ...hits.map(k => $(`#rlboard [data-k="${k}"]`))].forEach(b => b && b.classList.add('hit')); if (cell) cell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const r = $('#rlc').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  rlBusy = false; rlCount(avail()); rlPaintBets();
+  const head = `Ieșit: ${n} ${COLN[cl]}`;
+  if (a.win > 0) {
+    $('#rlmsg').textContent = net > 0 ? `${head} · Ai câștigat +${fmt(net)}` : net == 0 ? `${head} · Ți-ai recuperat miza` : `${head} · Ai primit ${fmt(a.win)}, pierdere netă ${fmt(-net)}`;
+    const big = a.win >= a.total * 10; setTimeout(() => { S.win(big); S.chips(big ? 10 : 5); }, 250); buzz([40, 30, 80]);
+    burst(big ? 220 : 90, cx, cy, { up: 1, spread: 2.6, sp: big ? 14 : 11, lift: 4 }); burst(30, cx, cy, { sp: 8, cols: ['#ffd96b', '#fff4b0'], t: 's', s: 7, g: .04, lift: 0, l: 60 }); ringFx(cx, cy, '#ffd96b'); flashScreen();
+    const f = document.createElement('div'); f.className = 'rlfloat'; f.textContent = (net >= 0 ? '+' : '') + fmt(net); f.style.left = cx + 'px'; f.style.top = cy + 'px'; document.body.appendChild(f);
+    f.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-90%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-220%) scale(1)', opacity: 0 }], { duration: 2000 }).onfinish = () => f.remove();
+  } else {
+    $('#rlmsg').textContent = `${head} · Ai pierdut ${fmt(a.total)}`; RS.lose(); buzz(60);
+    const w = $('#rlw'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+  }
+}
+function rlOpenUI() {
+  if (bad) return showErr(bad); if (!ensureName()) return;
+  rlx = $('#rlc').getContext('2d'); if (!rlLayers) rlBuildLayers(); if (!rlBuilt) rlBuildUI();
+  $('#rl').hidden = false; document.body.classList.add('nos'); rlOpen = true; rlBusy = false; rlAnim = null; rlBets = {}; rlStack = []; rlClearMarks();
+  rlPaintBal(); rlPaintBets(); $('#rlmsg').textContent = 'Alege o miză și pariază'; rlRaf = requestAnimationFrame(rlLoop);
+}
+function rlCloseUI() { rlOpen = false; cancelAnimationFrame(rlRaf); rlAnim = null; rlBusy = false; $('#rl').hidden = true; document.body.classList.remove('nos'); paintBal(); }
+$('#go-rl').onclick = rlOpenUI; $('#rlclose').onclick = rlCloseUI;
+$('#rlspin').addEventListener('pointerdown', () => { if (!$('#rlspin').disabled) S.chips(2); });
 </script>
 </body></html>
