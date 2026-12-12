@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8">
+<html lang="ro"><head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b10">
 <meta name="mobile-web-app-capable" content="yes">
@@ -94,6 +95,12 @@ button:disabled{opacity:.4}
 .card{display:inline-flex;align-items:center;justify-content:center;width:30px;height:42px;background:#fff;color:#111;border-radius:6px;margin:1px;font-weight:800;font-size:13px;box-shadow:0 2px 6px #0007;flex:none}
 .card.r{color:#d11}.card.e{background:#ffffff14;color:transparent;box-shadow:none;border:1px dashed #ffffff2a}
 .card.b{background:radial-gradient(circle at 50% 50%,#e04545 0 28%,#b01e22 30%);color:transparent;border:2px solid #fff}
+.card.lit{position:relative;z-index:2;box-shadow:0 0 0 2px #ffd23f,0 0 0 4px #ffd23f55,0 0 14px 4px #ffd23fcc;animation:litp 1.6s ease-in-out infinite}
+.card.lit.n{animation:cdeal .45s cubic-bezier(.2,.8,.2,1) both,litp 1.6s ease-in-out .45s infinite}
+@keyframes litp{50%{box-shadow:0 0 0 2px #fff0a8,0 0 0 5px #ffd23f44,0 0 20px 7px #ffd23f}}
+.hc .cs .card.lit,.hc.me .cs .card.lit{box-shadow:0 0 0 2px #ffd23f,0 0 0 4px #ffd23f55,0 0 12px 3px #ffd23fcc;animation:cdeal .4s both,litp 1.6s ease-in-out .4s infinite}
+.hc .hn{font-size:9.5px;font-weight:900;color:#1b1400;background:linear-gradient(#ffe27a,#ffbf1f);border-radius:6px;padding:0 5px;margin-top:2px;white-space:nowrap;display:inline-block}
+.hc.me .hn{font-size:10.5px}
 .card.n{animation:cdeal .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cdeal{from{transform:translateY(-34px) scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 /* bloc jucător în masă: nume + jetoane + cărți + pariu */
@@ -210,8 +217,8 @@ button:disabled{opacity:.4}
 #rlhist i{width:22px;height:22px;border-radius:50%;font:800 10.5px/20px system-ui;font-style:normal;text-align:center;border:1.5px solid #ffffff66;color:#fff}
 #rlhist i:first-child{box-shadow:0 0 0 2px var(--gold)}
 #rlmsg{text-align:center;font-weight:800;min-height:20px;font-size:14px;color:var(--gold2);padding:0 10px;flex:none}
-#rlchips{display:flex;justify-content:center;gap:9px;padding:8px 10px 4px;flex:none}
-.rc{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;font-size:12px;font-weight:900;color:#fff;background:var(--c);border:3px dashed #fffb;box-shadow:0 3px 8px #000a,inset 0 0 0 3px var(--c);transition:transform .15s}
+#rlchips{display:flex;justify-content:safe center;gap:7px;padding:12px 10px 4px;flex:none;overflow-x:auto;scrollbar-width:none}#rlchips::-webkit-scrollbar{display:none}
+.rc{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:12px;font-weight:900;color:#fff;background:var(--c);border:3px dashed #fffb;box-shadow:0 3px 8px #000a,inset 0 0 0 3px var(--c);transition:transform .15s}
 .rc.sel{transform:translateY(-6px) scale(1.12);box-shadow:0 9px 14px #000c,0 0 0 3px var(--gold)}
 #rlboard{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 8px;display:grid;grid-template-columns:56px repeat(3,1fr) 56px;grid-template-rows:42px repeat(12,38px) 38px;gap:3px;align-content:start;-webkit-overflow-scrolling:touch}
 .bc{min-height:0;padding:0;border-radius:8px;position:relative;color:#fff;font-size:15px;font-weight:800;border:1px solid #ffffff38}
@@ -271,6 +278,7 @@ body.nos #menu{visibility:hidden}
   .hc .bp{font-size:12px}
   .seat,.seat .chr{width:76px;height:76px}
 }
+#ver{position:fixed;left:8px;bottom:4px;font-size:10px;color:#ffffff55;z-index:1;pointer-events:none}
 </style></head><body>
 <canvas id="fx"></canvas>
 <div id="err"></div>
@@ -357,6 +365,7 @@ body.nos #menu{visibility:hidden}
 <div id="seatpick" class="ov mid" hidden>
   <div class="panel"><div class="ph"><b>Alege-ți locul la masă</b></div><div class="note" id="sp-h">Atinge un scaun liber.</div><div id="sp-t" class="sp-t"></div><div class="row"><button class="sec" id="sp-no">Înapoi</button><button id="sp-ok" disabled>Stau aici</button></div></div>
 </div>
+<div id="ver">v7 · mână în direct</div>
 <div id="admin" class="ov mid" hidden>
   <div class="panel">
     <div class="ph"><b>🛠 Admin</b><button class="ib" data-close="admin">✕</button></div>
@@ -461,6 +470,30 @@ function ev5(c) {
   return cat * 1e10 + k.reduce((s, x) => s * 15 + x, 0);
 }
 function best(c) { let m = 0; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) m = Math.max(m, ev5(c.filter((_, i) => i != a && i != b))); return m; }
+
+// Numele mâinii + cărțile care o formează (merge pentru 2..7 cărți)
+function handInfo(c) {
+  if (!c || c.length < 2) return null;
+  let sub = c, cat = 0;
+  if (c.length >= 5) {
+    let bm = -1; const n = c.length, idx = [];
+    (function rec(s, pick) { if (pick.length == 5) { const sc = ev5(pick.map(i => c[i])); if (sc > bm) { bm = sc; sub = pick.map(i => c[i]); } return; } for (let i = s; i < n; i++) rec(i + 1, pick.concat(i)); })(0, []);
+    cat = Math.floor(bm / 1e10);
+  } else {
+    const cnt = {}; c.forEach(x => { const r = x % 13; cnt[r] = (cnt[r] || 0) + 1; });
+    const v = Object.values(cnt).sort((x, y) => y - x);
+    cat = v[0] == 4 ? 7 : v[0] == 3 ? 3 : v[0] == 2 && v[1] == 2 ? 2 : v[0] == 2 ? 1 : 0;
+  }
+  let used = new Set();
+  if ([4, 5, 6, 8].includes(cat)) sub.forEach(x => used.add(x));
+  else if (cat) { const cnt = {}; sub.forEach(x => { const r = x % 13; cnt[r] = (cnt[r] || 0) + 1; }); sub.forEach(x => { if (cnt[x % 13] >= 2) used.add(x); }); }
+  // contează doar dacă o carte din mâna ta participă; altfel e „High card”
+  if (c.length > 2 && cat && !(used.has(c[0]) || used.has(c[1]))) { cat = 0; used = new Set(); }
+  // cărți care se potrivesc ca valoare între mână și masă (luminate ușor)
+  const hr = new Set([c[0] % 13, c[1] % 13]), lit = new Set(used);
+  if (c.length > 2) { c.forEach((x, i) => { if (i < 2 ? c.some((y, j) => j != i && y % 13 == x % 13) : hr.has(x % 13)) lit.add(x); }); }
+  return { cat, name: NAMES[cat], used, lit };
+}
 
 // ---------- sunete (generate în browser, fără fișiere) ----------
 let mute = LS.mute == '1', AC = null, NB = null;
@@ -852,7 +885,7 @@ function finish() {
       const amt = ps.reduce((s, p) => s + Math.min(p.total, L) - Math.min(p.total, prev), 0); prev = L;
       const el = live.filter(p => p.total >= L), m = Math.max(...el.map(p => sc[p.id])), ws = el.filter(p => sc[p.id] == m);
       ws.forEach(w => { w.chips += Math.floor(amt / ws.length); wins.add(w.id); });
-      txt.push(ws.map(w => w.name).join(', ') + ' ia ' + amt + ' (' + NAMES[Math.floor(m / 1e10)] + ')');
+      txt.push(ws.map(w => w.name).join(', ') + ' ia ' + amt + ' (' + handInfo([...H[ws[0].id], ...g.board]).name + ')');
     });
   }
   g.winIds = [...wins]; g.win = txt.join(' · '); saveBank(); save();
@@ -1025,7 +1058,8 @@ function render() {
   const prevLen = prevV ? (prevV.board || []).length : b.length;
   let msg = esc(v.win || '');
   if (v.phase == 'lobby') msg = mi < 0 ? 'Te conectăm la masă…' : ps.filter(p => !p.left).length < 2 ? 'Trimite codul camerei prietenilor' : isHost || demo ? 'Apasă „Începe jocul”' : 'Gazda va începe jocul';
-  setH($('#center'), `<div class="phase">${PH[v.phase] || ''}</div><div class="board">${[0, 1, 2, 3, 4].map(i => b[i] != null ? cardH(b[i], i >= prevLen ? 'n' : '') : '<span class="card e"></span>').join('')}</div><div class="under"><div class="pot">POT: <b>${fmt(pot)}</b> CHIPS</div><div class="msg">${msg}</div></div>`);
+  const mine = mp && !mp.folded && hand.length && v.phase != 'lobby' ? handInfo([...hand, ...b]) : null, lit = mine ? mine.lit : new Set();
+  setH($('#center'), `<div class="phase">${PH[v.phase] || ''}</div><div class="board">${[0, 1, 2, 3, 4].map(i => b[i] != null ? cardH(b[i], (i >= prevLen ? 'n ' : '') + (lit.has(b[i]) ? 'lit' : '')) : '<span class="card e"></span>').join('')}</div><div class="under"><div class="pot">POT: <b>${fmt(pot)}</b> CHIPS</div><div class="msg">${msg}</div></div>`);
   const bySeat = Array(SEATS).fill(null);
   ps.forEach((p, i) => { if (!p.left) { p._i = i; const s = p.seat == null ? i : p.seat; if (!bySeat[s]) bySeat[s] = p; } });
   const winIds = v.phase == 'showdown' ? (v.winIds || []) : [];
@@ -1038,10 +1072,11 @@ function render() {
     el.classList.toggle('me', p.id == me); el.classList.toggle('turn', isTurn); el.classList.toggle('f', fold); el.classList.toggle('win', win);
     setH(el, `<div class="chr">${figHTML(p.id, el._rot || 0)}${win ? '<i class="crown">👑</i>' : ''}${p._i == v.dealer && v.phase != 'lobby' ? '<i class="dl">D</i>' : ''}</div>`);
     let cards = '';
-    if (rv[p.id]) cards = rv[p.id].map(c => cardH(c)).join('');
-    else if (p.id == me && hand.length && v.phase != 'lobby') cards = hand.map(c => cardH(c)).join('');
+    let hi = null;
+    if (rv[p.id]) { hi = handInfo([...rv[p.id], ...b]); cards = rv[p.id].map(c => cardH(c, hi && hi.lit.has(c) ? 'lit' : '')).join(''); }
+    else if (p.id == me && hand.length && v.phase != 'lobby') { hi = mine; cards = hand.map(c => cardH(c, lit.has(c) ? 'lit' : '')).join(''); }
     else if (v.phase != 'lobby' && !p.folded) cards = '<span class="card b"></span><span class="card b"></span>';
-    setH(hc, `<div class="pl"><div class="nm">${esc(p.name)}</div><div class="ch">${fmt(p.chips)} chips${p.allin ? '<em>ALL-IN</em>' : ''}</div></div><div class="cs">${cards}</div><div class="bp">${p.bet ? '<i class="cd"></i>' + fmt(p.bet) : ''}</div>`);
+    setH(hc, `<div class="pl"><div class="nm">${esc(p.name)}</div><div class="ch">${fmt(p.chips)} chips${p.allin ? '<em>ALL-IN</em>' : ''}</div>${hi && !p.folded ? `<div class="hn">${hi.name}</div>` : ''}</div><div class="cs">${cards}</div><div class="bp">${p.bet ? '<i class="cd"></i>' + fmt(p.bet) : ''}</div>`);
     hc.classList.toggle('me', p.id == me); hc.classList.toggle('f', fold); hc.classList.toggle('turn', isTurn); hc.classList.toggle('win', win);
   }
   // controale
@@ -1266,7 +1301,7 @@ const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23
 const REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
 const RSEG = 2 * Math.PI / 37, TAU = 2 * Math.PI;
 const colOf = n => n == 0 ? 'g' : REDS.has(n) ? 'r' : 'b', COLC = { g: '#0f8a4a', r: '#c1272d', b: '#14171c' }, COLN = { g: 'VERDE', r: 'ROȘU', b: 'NEGRU' };
-const CHIPS = [[10, '#2b7fd0'], [50, '#30a46c'], [100, '#8b5cf6'], [500, '#e5484d'], [1000, '#d98a00']];
+const CHIPS = [[10, '#2b7fd0'], [50, '#30a46c'], [100, '#8b5cf6'], [500, '#e5484d'], [1000, '#d98a00'], [5000, '#0e9aa7'], [10000, '#c2410c'], [50000, '#be185d'], [100000, '#1f2937']];
 let rlx, rlOpen = false, rlRaf = 0, rlBusy = false, rlWA = 0, rlBall = null, rlAnim = null, rlBets = {}, rlStack = [], rlLastBets = null, rlChip = 50, rlHist = [], rlLast = null, rlLayers = null, rlBuilt = false, rlShown = null;
 const BETS = {
   low: n => n >= 1 && n <= 18, high: n => n >= 19, even: n => n > 0 && n % 2 == 0, odd: n => n % 2 == 1, red: n => REDS.has(n), black: n => n > 0 && !REDS.has(n),
